@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './Navbar.css';
 
 interface NavbarProps {
-  onLoginClick: () => void;
-  onSignupClick: () => void;
+  onLoginClick?: () => void;
+  onSignupClick?: () => void;
 }
 
 const Navbar: React.FC<NavbarProps> = ({ onLoginClick, onSignupClick }) => {
@@ -20,15 +21,15 @@ const Navbar: React.FC<NavbarProps> = ({ onLoginClick, onSignupClick }) => {
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
-        <a href="/" className="logo">
+        <Link to="/" className="logo">
           Learnify<span className="text-gradient">.</span>
-        </a>
+        </Link>
         <ul className="nav-links">
-          <li><a href="#home"></a></li>
+          <li><Link to="/courses">Courses</Link></li>
         </ul>
         <div className="nav-actions">
-          <button className="btn btn-text" onClick={onLoginClick}>Log in</button>
-          <button className="btn btn-primary" onClick={onSignupClick}>Sign up</button>
+          {onLoginClick && <button className="btn btn-text" onClick={onLoginClick}>Log in</button>}
+          {onSignupClick && <button className="btn btn-primary" onClick={onSignupClick}>Sign up</button>}
         </div>
       </div>
     </nav>
